@@ -12,6 +12,7 @@
         padding: 25px;
         border-radius: 12px;
         box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        margin-bottom: 25px;
     }
 
     .product-admin-card h2 {
@@ -79,6 +80,77 @@
     }
 </style>
 
+<!-- FORM TAMBAH PRODUK -->
+<div class="product-admin-card">
+
+    <h2>Tambah Produk Baru</h2>
+
+    <form method="POST" novalidate>
+
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.nama.label(class="form-label") }}
+
+            {{ form.nama(class="form-control" + (" is-invalid" if form.nama.errors else "")) }}
+
+            {% for error in form.nama.errors %}
+                <div class="invalid-feedback">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="mb-3">
+            {{ form.kategori.label(class="form-label") }}
+
+            {{ form.kategori(class="form-select" + (" is-invalid" if form.kategori.errors else "")) }}
+
+            {% for error in form.kategori.errors %}
+                <div class="invalid-feedback">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                {{ form.harga.label(class="form-label") }}
+
+                {{ form.harga(class="form-control" + (" is-invalid" if form.harga.errors else "")) }}
+
+                {% for error in form.harga.errors %}
+                    <div class="invalid-feedback">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                {{ form.stok.label(class="form-label") }}
+
+                {{ form.stok(class="form-control" + (" is-invalid" if form.stok.errors else "")) }}
+
+                {% for error in form.stok.errors %}
+                    <div class="invalid-feedback">{{ error }}</div>
+                {% endfor %}
+            </div>
+
+        </div>
+
+        <div class="mb-3">
+            {{ form.deskripsi.label(class="form-label") }}
+
+            {{ form.deskripsi(class="form-control" + (" is-invalid" if form.deskripsi.errors else ""), rows="4") }}
+
+            {% for error in form.deskripsi.errors %}
+                <div class="invalid-feedback">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        {{ form.submit(class="btn btn-dark") }}
+
+    </form>
+
+</div>
+
+
+<!-- TABEL PRODUK -->
 <div class="product-admin-card">
 
     <h2>Daftar Produk</h2>

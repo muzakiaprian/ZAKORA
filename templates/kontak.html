@@ -3,14 +3,17 @@
 {% block title %}Kontak | ZAKORA{% endblock %}
 
 {% block content %}
+
 <div class="text-center mb-5">
     <h1>Hubungi Kami</h1>
     <p class="text-muted">Punya pertanyaan? Hubungi tim ZAKORA.</p>
 </div>
 
-<div class="row justify-content-center">
-    <div class="col-md-7">
-        <div class="card shadow-sm border-0">
+<div class="row g-4">
+
+    <!-- INFORMASI KONTAK -->
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0 h-100">
             <div class="card-body p-4">
                 <h4 class="mb-4">Informasi Kontak</h4>
 
@@ -27,5 +30,66 @@
             </div>
         </div>
     </div>
+
+    <!-- FORM KONTAK -->
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+
+                <h4 class="mb-4">Kirim Pesan</h4>
+
+                <form method="POST" novalidate>
+
+                    {{ form.hidden_tag() }}
+
+                    <!-- NAMA -->
+                    <div class="mb-3">
+                        {{ form.nama.label(class="form-label") }}
+
+                        {{ form.nama(class="form-control" + (" is-invalid" if form.nama.errors else "")) }}
+
+                        {% for error in form.nama.errors %}
+                            <div class="invalid-feedback">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- EMAIL -->
+                    <div class="mb-3">
+                        {{ form.email.label(class="form-label") }}
+
+                        {{ form.email(class="form-control" + (" is-invalid" if form.email.errors else "")) }}
+
+                        {% for error in form.email.errors %}
+                            <div class="invalid-feedback">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- PESAN -->
+                    <div class="mb-3">
+                        {{ form.pesan.label(class="form-label") }}
+
+                        {{ form.pesan(class="form-control" + (" is-invalid" if form.pesan.errors else ""), rows="5") }}
+
+                        {% for error in form.pesan.errors %}
+                            <div class="invalid-feedback">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- TOMBOL -->
+                    {{ form.submit(class="btn btn-dark w-100") }}
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+
 </div>
+
 {% endblock %}

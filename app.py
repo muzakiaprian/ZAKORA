@@ -1,11 +1,23 @@
-from flask import Flask, render_template, abort, redirect, url_for
+import os
+
+from flask import (
+    Flask, render_template, abort,
+    redirect, url_for, flash
+)
+
+from forms import ProdukForm, KontakForm
 
 app = Flask(__name__)
+
+# KONFIGURASI
+app.config["SECRET_KEY"] = os.environ.get(
+    "SECRET_KEY", "zakora-development-key-2026"
+)
 
 # Username yang sudah terdaftar
 TERDAFTAR = ["zaki", "bondan"]
 
-# Data produk
+# DATA PRODUK
 PRODUK = {
     1: {"id": 1, "nama": "Buku Catatan", "harga": 15000, "stok": 10},
     2: {"id": 2, "nama": "Pulpen Gel Hitam", "harga": 8000, "stok": 3},
@@ -25,12 +37,15 @@ PENGGUNA = [
     {"nama": "Bondan", "username": "bondan"}
 ]
 
-# DATA PENJUALAN (SIMULASI)
+# DATA PENJUALAN
 PENJUALAN = [
     {"produk": "Buku Catatan", "jumlah": 5, "total": 75000},
     {"produk": "Pulpen Gel Hitam", "jumlah": 3, "total": 24000},
     {"produk": "Flashdisk 32GB", "jumlah": 2, "total": 130000}
 ]
+
+# DATA PESAN KONTAK
+PESAN_KONTAK = []
 
 
 # BERANDA
@@ -53,9 +68,21 @@ def produk():
 
 
 # KONTAK
-@app.route("/kontak")
+@app.route("/kontak", methods=["GET", "POST"])
 def kontak():
-    return render_template("kontak.html")
+    form = KontakForm()
+
+    if form.validate_on_submit():
+        PESAN_KONTAK.append({
+            "nama": form.nama.data,
+            "email": form.email.data,
+            "pesan": form.pesan.data
+        })
+
+        flash("Pesan berhasil dikirim!", "success")
+        return redirect(url_for("kontak"))
+
+    return render_template("kontak.html", form=form)
 
 
 # CEK USERNAME
@@ -123,13 +150,31 @@ def admin_dashboard():
 
 
 # ADMIN PRODUK
-@app.route("/admin/produk")
+@app.route("/admin/produk", methods=["GET", "POST"])
 def admin_produk():
+    form = ProdukForm()
+
+    if form.validate_on_submit():
+        id_baru = max(PRODUK.keys(), default=0) + 1
+
+        PRODUK[id_baru] = {
+            "id": id_baru,
+            "nama": form.nama.data.strip(),
+            "kategori": form.kategori.data,
+            "harga": form.harga.data,
+            "stok": form.stok.data,
+            "deskripsi": form.deskripsi.data.strip()
+        }
+
+        flash("Produk berhasil ditambahkan!", "success")
+        return redirect(url_for("admin_produk"))
+
     daftar_produk = list(PRODUK.values())
 
     return render_template(
         "admin/produk.html",
-        produk=daftar_produk
+        produk=daftar_produk,
+        form=form
     )
 
 
