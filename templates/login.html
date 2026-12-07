@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Login - ZAKORA{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-5 col-lg-4">
+
+        <div class="card shadow border-0">
+            <div class="card-body p-4">
+
+                <h2 class="text-center fw-bold mb-2">ZAKORA</h2>
+                <p class="text-center text-muted mb-4">
+                    Login ke akun Anda
+                </p>
+
+                <form method="POST">
+
+                    {{ form.hidden_tag() }}
+
+                    <div class="mb-3">
+                        {{ form.username.label(class="form-label") }}
+
+                        {{ form.username(
+                            class="form-control",
+                            placeholder="Masukkan username"
+                        ) }}
+
+                        {% for error in form.username.errors %}
+                            <small class="text-danger">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form.password.label(class="form-label") }}
+
+                        {{ form.password(
+                            class="form-control",
+                            placeholder="Masukkan password"
+                        ) }}
+
+                        {% for error in form.password.errors %}
+                            <small class="text-danger">{{ error }}</small>
+                        {% endfor %}
+                    </div>
+
+                    <div class="d-grid mt-4">
+                        {{ form.submit(class="btn btn-dark btn-lg") }}
+                    </div>
+
+                </form>
+
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('beranda') }}"
+                       class="text-decoration-none">
+                        Kembali ke Beranda
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

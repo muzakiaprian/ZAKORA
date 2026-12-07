@@ -4,6 +4,7 @@ from wtforms import (
     SelectField,
     IntegerField,
     TextAreaField,
+    PasswordField,
     SubmitField
 )
 from wtforms.validators import (
@@ -69,3 +70,18 @@ class KontakForm(FlaskForm):
     ])
 
     submit = SubmitField("Kirim Pesan")
+
+
+# FORM LOGIN
+class LoginForm(FlaskForm):
+
+    username = StringField("Username", validators=[
+        DataRequired(message="Username wajib diisi."),
+        Length(min=4, max=50, message="Username harus 4-50 karakter.")
+    ])
+
+    password = PasswordField("Password", validators=[
+        DataRequired(message="Password wajib diisi.")
+    ])
+
+    submit = SubmitField("Login")
